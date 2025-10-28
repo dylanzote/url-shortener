@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="1761615613_createUrlapping" author="Dylan Lachou">
+        <createTable tableName="url_entity">
+            <column name="id" type="varchar(255)">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="original_url" type="varchar(2048)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="short_code" type="varchar(10)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="created_date" type="timestamp"/>
+            <column name="last_modified_date" type="timestamp"/>
+        </createTable>
+
+        <createIndex tableName="url_entity" indexName="idx_short_code">
+            <column name="short_code"/>
+        </createIndex>
+        <createIndex tableName="url_entity" indexName="idx_original_url">
+            <column name="original_url"/>
+        </createIndex>
+
+    </changeSet>
+</databaseChangeLog>
